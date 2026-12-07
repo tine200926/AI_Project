@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>雄獅機票優惠日期搜尋</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>雄獅機票優惠日期搜尋</h1>
+  <span id="route" class="route"></span>
+</header>
+
+<form id="form" autocomplete="off">
+  <label class="field">
+    <span>活動網址 <button type="button" id="resetUrl" class="link">還原活動預設</button></span>
+    <textarea id="template" rows="3" spellcheck="false"></textarea>
+    <small id="urlInfo" class="hint"></small>
+  </label>
+
+  <div class="grid2">
+    <label class="field"><span>出發日：從</span><input type="date" id="from" required></label>
+    <label class="field"><span>到</span><input type="date" id="to" required></label>
+  </div>
+
+  <div class="grid2" id="daysRow">
+    <label class="field"><span>旅遊天數：最少</span><input type="number" id="minDays" min="2" max="60"></label>
+    <label class="field"><span>最多</span><input type="number" id="maxDays" min="2" max="60"></label>
+  </div>
+  <small class="hint" id="daysHint">5 天 = 第 1 天去、第 5 天回（例：3/7 → 3/11）</small>
+
+  <div class="field">
+    <span>出發星期（不選 = 每天）</span>
+    <div class="chips" id="weekdays"></div>
+  </div>
+
+  <label class="field"><span>回程最晚</span><input type="date" id="latestReturn"></label>
+
+  <fieldset>
+    <legend>符合條件（任一成立就算找到）</legend>
+    <label class="field"><span>頁面出現關鍵字（逗號分隔）</span><input id="keywords" placeholder="買一送一"></label>
+    <label class="field"><span>或 頁面上任一票價 ≤（0 = 不比票價）</span><input type="number" id="maxPrice" min="0" step="100"></label>
+  </fieldset>
+
+  <details>
+    <summary>進階設定</summary>
+    <div class="grid2">
+      <label class="field"><span>每次搜尋間隔（秒）</span><input type="number" id="delaySec" min="0" max="120" step="0.5"></label>
+      <label class="field"><span>每頁最長等待（秒）</span><input type="number" id="maxWaitSec" min="5" max="120"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="stopOnMatch"> 找到就停下並定位（取消 = 全部掃完再看清單）</label>
+    <label class="check"><input type="checkbox" id="loop"> 全部沒找到就從頭再掃一輪（搶票用）</label>
+    <label class="field"><span>只看這個區塊（CSS 選擇器，可留空）</span><input id="scope" placeholder="例：.flight-list"></label>
+  </details>
+
+  <p id="estimate" class="estimate"></p>
+  <p id="error" class="error" hidden></p>
+
+  <div class="actions">
+    <button type="submit" id="start" class="primary">開始搜尋</button>
+    <button type="button" id="stop" class="danger" hidden>停止</button>
+    <button type="button" id="probe" title="用目前的條件檢查正在看的雄獅頁面">檢查目前頁面</button>
+  </div>
+</form>
+
+<section id="status" hidden>
+  <div class="statusLine">
+    <strong id="statusText"></strong>
+    <span>
+      <button type="button" id="gotoTab" class="link">到搜尋分頁</button>
+      <button type="button" id="clear" class="link">清除</button>
+    </span>
+  </div>
+  <ol id="list"></ol>
+</section>
+
+<script src="lib/core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

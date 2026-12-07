@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "雄獅機票優惠日期搜尋",
+  "short_name": "優惠日期搜尋",
+  "version": "1.0.0",
+  "description": "設定出發日期區間與旅遊天數，自動逐一搜尋雄獅機票，找到出現「買一送一」或低於指定票價的日期就停下並定位。",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "雄獅機票優惠日期搜尋",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "notifications"],
+  "host_permissions": ["https://flight.liontravel.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://flight.liontravel.com/*"],
+      "js": ["lib/core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
